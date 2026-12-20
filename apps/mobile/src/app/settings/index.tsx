@@ -14,6 +14,7 @@ import { fmt, isoDate, today } from "@/data/dates";
 import { renewalMessage, renewalSoon } from "@/data/reminders";
 import { deviceRegion, type Region } from "@/data/region";
 import { backupAllowed, demoState, freshState, replace, set, setWeek, stageLabel, stageOf, useApp, weekOf, type Theme, type Units } from "@/state/store";
+import { metaAvailable, startMeta, stopMeta } from "@/state/meta";
 import { toast } from "@/state/toast";
 import { available, connect, disconnect } from "@/state/appleHealth";
 import { AccountError, accountsAvailable, backUpNow, deleteAccount, guideEmails, resumeHealthBackup, setGuideEmails, setWeeklyRecap, signOut, signOutKeepsPlan, useAccount, weeklyRecap, withdrawHealthBackup } from "@/state/account";
@@ -122,6 +123,12 @@ export default function Settings() {
             <Row first title="Reminders" value={on} onPress={() => router.push("/settings/reminders")} />
             {Platform.OS === "ios" ? <Row title="Apple Health" sub={healthSub} onPress={toggleHealth} chevron={false} right={<AppText weight="800" color="apricotInk">{s.settings.appleHealth ? "Disconnect" : available() ? "Connect" : ""}</AppText>} /> : null}
           </List>
+          {metaAvailable() ? <ToggleRow title="Help us see which ads work" sub="Lets Meta know Steadie was installed and opened, and if you start a plan. Never your health information."
+            value={!!s.settings.adMeasurement} onChange={(v) => {
+              set((st) => { st.settings.adMeasurement = v; });
+              if (v) startMeta().catch(() => {}); else stopMeta();
+              toast(v ? "Thanks. That helps us reach people like you." : "Turned off. Nothing more goes to Meta.");
+            }} /> : null}
           <AppText weight="700">Appearance</AppText>
           <Choices label="Appearance" value={s.settings.theme ?? "system"} onChange={(v) => set((st) => { st.settings.theme = v as Theme; })} options={[{ id: "system", label: "Match my phone" }, { id: "light", label: "Light" }, { id: "dark", label: "Dark" }]} />
           <AppText weight="700">Country</AppText>

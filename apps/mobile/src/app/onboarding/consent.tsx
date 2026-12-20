@@ -6,6 +6,7 @@ import { Button } from "@/components/Button";
 import { Icon, type IconName } from "@/components/Icon";
 import { Lede, OnbCard, OnbScreen, TickOpt, Title } from "@/components/Onboarding";
 import { track } from "@/state/events";
+import { metaAvailable, startMeta } from "@/state/meta";
 import { CONSENT_VERSION, set, useApp } from "@/state/store";
 import { radius, space, useColors } from "@/theme";
 
@@ -15,7 +16,11 @@ import { radius, space, useColors } from "@/theme";
 export default function OnboardingConsent() {
   const s = useApp(), c = useColors();
   const [agreed, setAgreed] = useState(!!s.consent);
+  // Optional and separate: letting Meta see the install, so we can tell which ads work. Off unless ticked (PECR).
+  const askAds = metaAvailable();
+  const [ads, setAds] = useState(!!s.settings.adMeasurement);
   function agree() {
+    if (askAds) { set((st) => { st.settings.adMeasurement = ads; }); if (ads) startMeta().catch(() => {}); }
     if (!s.consent) {
       set((st) => { st.consent = { healthDataAt: new Date().toISOString(), version: CONSENT_VERSION, backupOffAt: null }; });
       track("consent_given");
@@ -44,6 +49,10 @@ export default function OnboardingConsent() {
       <View style={{ marginTop: space[2], borderRadius: radius.md }}>
         <TickOpt label="I agree to Steadie keeping my health information to run my plan" checked={agreed} onChange={setAgreed} />
       </View>
+      {askAds ? <>
+        <TickOpt label="Optional: let Meta know Steadie was installed, so we can see which of our ads help people" checked={ads} onChange={setAds} />
+        <AppText variant="caption" color="inkMuted">Only that you installed and opened the app, and if you start a plan. Never your health information, and not linked to your Facebook or Instagram. Change it any time in Settings.</AppText>
+      </> : null}
     </OnbScreen>
   );
 }

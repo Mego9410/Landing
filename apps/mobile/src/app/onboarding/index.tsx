@@ -57,9 +57,9 @@ function WelcomeF({ start, signIn, demo }: Props) {
         <WelcomeFilm width={W} height={filmH} ground={c.surface} />
       </Pressable>
       <View style={[{ flex: 1, gap: 12, marginTop: -space[4], paddingHorizontal: space[6], paddingBottom: insets.bottom + space[6] }, readable]}>
-        <AppText variant="display" accessibilityRole="header" style={{ fontSize: 34, lineHeight: 39 }}>Coming off the jab? Let’s keep your results.</AppText>
-        <AppText variant="bodyLg" color="inkMuted">A calm 12-month plan for the year after your jab: protein, strength and small daily habits, at your pace.</AppText>
-        <Footer start={start} signIn={signIn} label="Find my steady" variant="ink" />
+        <AppText variant="display" accessibilityRole="header" style={{ fontSize: 34, lineHeight: 39 }}>You did the hard part. Now let’s keep it, calmly.</AppText>
+        <AppText variant="bodyLg" color="inkMuted">A 12-month plan for the year after your jab: protein, strength and small daily habits. No telling-off, and the scale is optional.</AppText>
+        <Footer start={start} signIn={signIn} label="Build my plan" variant="ink" />
       </View>
     </View>
   );

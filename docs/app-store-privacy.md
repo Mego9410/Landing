@@ -13,7 +13,7 @@ Accounts are optional, but the labels describe the app as a whole, so everything
 | --- | --- |
 | Privacy policy URL | `https://www.getsteadieapp.com/app-privacy` |
 | Do you or your third-party partners collect data from this app? | **Yes** |
-| Do you or your third-party partners use data for tracking? | **No** (no advertising, no data brokers, no IDFA, no tracking SDKs) |
+| Do you or your third-party partners use data for tracking? | **No** (no data brokers, no IDFA, no tracking prompt; the Meta SDK runs only in its non-tracking AEM mode, see `docs/meta-ads.md`) |
 
 ## Data types
 
@@ -28,9 +28,9 @@ For every type below: **Used for tracking: No.**
 | **Sensitive Info** | Yes | App Functionality | Yes | The health check asks about pregnancy, and diet preferences (halal, kosher, Jain) can show religious beliefs; Apple lists both as sensitive |
 | User Content → **Other User Content** | Yes | App Functionality | Yes | Morning check-in answers, habits and messages to the in-app coach |
 | Identifiers → **User ID** | Yes | App Functionality | Yes | The account ID |
-| Identifiers → **Device ID** | Yes | App Functionality | No | Expo's random install ID, sent when the app checks for updates |
-| Purchases → **Purchase History** | Yes | App Functionality, Analytics | No | RevenueCat checks the subscription and gives us revenue charts, under an anonymous ID |
-| Usage Data → **Product Interaction** | Yes | Analytics, App Functionality | Yes | Funnel events (app opened, onboarding finished, plans seen, trial started, check-in done...) with a random install ID, linked to the account ID when signed in. No health values, no free text. Stored in our own database |
+| Identifiers → **Device ID** | Yes | App Functionality, Third-Party Advertising | No | Expo's random install ID, sent when the app checks for updates; and, for people who opt in, the Meta SDK's anonymous app ID (never the IDFA) |
+| Purchases → **Purchase History** | Yes | App Functionality, Analytics, Third-Party Advertising | No | RevenueCat checks the subscription and gives us revenue charts, under an anonymous ID; for people who opt in, the Meta SDK logs that a trial or subscription started, to measure ads |
+| Usage Data → **Product Interaction** | Yes | Analytics, App Functionality, Third-Party Advertising | Yes | Funnel events (app opened, onboarding finished, plans seen, trial started, check-in done...) with a random install ID, linked to the account ID when signed in. No health values, no free text. Stored in our own database. For people who opt in, the Meta SDK also logs install and app opens (Third-Party Advertising, not linked) |
 | Diagnostics → **Crash Data** | Yes | App Functionality | No | Sentry crash and error reports, personal data stripped. Tick from the build that includes Sentry |
 
 Not collected, so leave unticked: Phone Number, Physical Address, Other User Contact Info, all Financial Info
@@ -38,6 +38,14 @@ Not collected, so leave unticked: Phone Number, Physical Address, Other User Con
 Gameplay Content, Customer Support, Browsing History, Search History, Usage Data other than Product Interaction
 (Advertising Data, Other Usage Data), Diagnostics other than Crash Data (Performance Data stays unticked while
 Sentry performance tracing is off), Other Data. The optional note on the cancellation card is covered by Other User Content.
+
+## Meta SDK (from v1.4)
+
+Builds made with `EXPO_PUBLIC_FB_APP_ID` and `FB_CLIENT_TOKEN` set carry Meta's SDK. It starts only for people who
+tick the optional ads box on the consent screen (or turn it on in Settings), with advertiser tracking off and no
+IDFA, so Meta treats them under Aggregated Event Measurement. That's why "used for tracking" stays **No** and no App
+Tracking Transparency prompt is shown. Do **not** turn on RevenueCat's `collectDeviceIdentifiers` / Meta anonymous ID
+matching, or add an ATT prompt, without changing these answers to "used for tracking: Yes" first.
 
 ## Notes on the borderline answers
 

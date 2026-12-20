@@ -10,36 +10,33 @@ Upload in this order. Apple requires the **iPhone 6.9" Display** set; the 6.3" s
   9 px of plain background trimmed.
 - `listing/6.3/`: 1206 × 2622, the designer's originals, for **iPhone 6.3" Display**.
 
-| # | File | Background | Headline |
-| --- | --- | --- | --- |
-| 1 | `iphone-01-hero.png` | apricot | Keep what you've worked for. |
-| 2 | `iphone-02-plan.png` | peach | A year of support after the jab |
-| 3 | `iphone-03-habits.png` | lilac | Three small habits a week |
-| 4 | `iphone-04-strength.png` | sky | Strength for every body |
-| 5 | `iphone-05-meals.png` | sage | Meals easier than a takeaway |
-| 6 | `iphone-06-shopping.png` | butter | One shopping list for the week |
-| 7 | `iphone-07-recipes.png` | peach | Recipes that suit how you eat |
-| 8 | `iphone-08-score.png` | sage | A weekly score for habits, not weight |
-| 9 | `iphone-09-checkins.png` | sky | See what shapes your steadier days |
-| 10 | `iphone-10-on-your-side.png` | apricot | On your side, all year |
+Since December 2026 (v1.4, ad readiness) the sets are made by `render_listing.py` from the screens in `source/`:
+nine slides per set, UK in `listing/6.9` and `listing/6.3`, US in `listing/us/6.9` and `listing/us/6.3`. Delete the
+old slides in App Store Connect before uploading (file names changed).
+
+| # | File | UK headline (US differences) |
+| --- | --- | --- |
+| 1 | `iphone-01-hero.png` | Keep what you've worked for. Sub: "A calm 12-month plan to keep the weight off" (US: "for life after GLP-1") |
+| 2 | `iphone-02-habit-only.png` | Hide the scale. Keep the habits. |
+| 3 | `iphone-03-plan.png` | A calm plan for your first year (US: "A year of support after GLP-1") |
+| 4 | `iphone-05-strength.png` | Strength for every body |
+| 5 | `iphone-06-meals.png` | Meals easier than a takeaway |
+| 6 | `iphone-07-shopping.png` | One shopping list for the week |
+| 7 | `iphone-08-recipes.png` | Recipes that suit how you eat |
+| 8 | `iphone-09-checkins.png` | See what shapes your steadier days |
+| 9 | `iphone-10-on-your-side.png` | On your side, all year, with the real prices (£12.99/£69.99; US $14.99/$79.99) |
+
+UK rules (ASA guidance on prescription-only medicines): no "jab", "injection", "GLP-1", "prescriber", pens or
+needles anywhere in the UK set, and no screen that shows a weight or the prescriber card. If prices change, edit
+`COPY` in `render_listing.py` and re-run it.
 
 `header-3840x1646.png` is the product page header.
 
 All files are saved without an alpha channel: App Store Connect rejects screenshots and icons with transparency.
 
-### Launch price (November 2026)
+### Launch price (ended December 2026)
 
-Slide 1 has a "Launch price · £1.99 a month" pill under the subtitle, and slide 10's pill reads "7 days free, then
-£1.99 a month". `listing/us/` is the same set with $1.99, for the **English (U.S.)** listing; `listing/6.9` and
-`listing/6.3` are for **English (U.K.)**. Upload them only once the launch subscription is live (see
-`docs/payments.md`). When the offer ends, go back to the slides from before (git history).
-
-### Check before uploading
-
-- **Slides 1 and 10, the launch price:** true once `steadie_monthly_launch` is on sale with its 1-week free trial and
-  the RevenueCat `launch` offering exists (see `docs/payments.md`).
-- **Slide 10, "Your data stays yours: Kept on your phone":** since accounts, people who sign in also have a private
-  backup. Consider "Kept private. Never sold, never used for ads." so it matches the privacy policy.
+The £1.99 launch slides are gone; slide 9 now shows the standard prices.
 
 ## Source screens
 

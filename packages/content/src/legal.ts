@@ -9,7 +9,7 @@ const COMPANY = "Oliver Acton, trading as Steadie";
 const CONTACT = "hello@getsteadieapp.com";
 const PRIVACY_CONTACT = "hello@getsteadieapp.com";
 
-const UPDATED = "13 October 2026";
+const UPDATED = "21 December 2026";
 // Add these when there are some: they then appear in each document's Contact section.
 const ADDRESS = "";
 const ICO_NUMBER = "";
@@ -48,14 +48,20 @@ export const APP_PRIVACY: LegalDoc = {
       "If you cancel your subscription, the app may ask why, with a few options and an optional note. Answering is up to you. We keep your answer, linked to your account if you're signed in, to make Steadie better.",
       "If the app crashes or hits an error, it sends a crash report to Sentry: what went wrong in the code, the app and iOS version and the type of iPhone. Personal information is removed first: no email address, no health information and nothing you've typed.",
     ] },
+    { heading: "Measuring our ads (optional)", paras: [
+      "We advertise Steadie on Instagram and Facebook. When you set up the app, you can choose to let Meta (which runs them) know that Steadie was installed and opened, and whether a free trial or subscription started, so we can see which of our ads actually help people. It's off unless you tick the box, and you can turn it off at any time in Settings.",
+      "If you agree, Meta's software in the app sends those events with technical details such as the app version, iOS version, type of iPhone and your IP address. It never includes your health information, weight, answers or anything you type. It doesn't use your iPhone's advertising identifier, and we don't ask to track you across other companies' apps. Meta reports results to us in aggregate, so we see how many people an ad brought in, not who they are.",
+      "Meta Platforms Ireland Ltd handles this under its own terms and may process it in the US, protected by the UK's approved safeguards. If you don't agree, nothing goes to Meta; Apple may still tell Meta, without any information about you, that an ad led to an install.",
+    ] },
     { heading: "Why we use it, and the law that allows it", paras: [
       "To build and run your plan, and to back it up and restore it if you sign in. This is needed to provide the app you've asked for (contract). Because it includes health information, we also rely on your explicit consent, which you give in the health check when you set up the app.",
       "To send you sign-in codes and keep your account secure, including limiting repeated attempts. This is needed to provide your account (contract) and is in our legitimate interest in keeping Steadie safe.",
       "To check whether you have an active subscription. This is needed to provide what you've paid for (contract).",
       "To send you guide emails and the weekly recap, only if you ask for them (consent). You can withdraw it at any time.",
       "To understand how the app is used, learn why people cancel and fix crashes, so we can improve Steadie. This is in our legitimate interest, and it uses the least information we can: no health information goes into it. You can object by emailing us.",
+      "To measure which of our ads work, only if you agree (consent). You can withdraw it at any time in Settings.",
       "To answer you if you contact us, and to meet our legal obligations.",
-      "We don't use your information for advertising, profiling, or to train AI models, and we don't sell it or share it with data brokers. Guide emails are the same for everyone who gets them.",
+      "We don't use your health information or anything you log for advertising, profiling, or to train AI models, and we don't sell it or share it with data brokers. Guide emails are the same for everyone who gets them.",
     ] },
     { heading: "How the health check changes your plan", paras: [
       "Your health check answers change your plan automatically: for example, some answers pause strength sessions until you've checked with your GP, or switch to gentler sessions. This keeps the plan suitable for you; it doesn't have any legal effect on you. If you think an adjustment is wrong, you can redo the health check in Settings or contact us.",

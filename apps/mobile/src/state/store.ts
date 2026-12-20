@@ -87,7 +87,7 @@ export interface AppState {
   demos: { who: string; still: boolean; ghost: boolean };
   lessonsRead: Record<number, boolean>;
   coach: { messages: { from: "you" | "coach"; text: string; redirect?: boolean }[] };
-  settings: { safeMode: boolean; /** Light, dark, or follow the phone (the default). */ theme?: Theme; /** UK or US words, measures and helpline; follows the phone's region until chosen (data/region.ts). */ region?: Region; units: Units; reminders: Reminders; appleHealth: boolean; /** The reminder two days before a free trial ends; on unless turned off on the paywall. */ trialReminder?: boolean };
+  settings: { safeMode: boolean; /** Light, dark, or follow the phone (the default). */ theme?: Theme; /** UK or US words, measures and helpline; follows the phone's region until chosen (data/region.ts). */ region?: Region; units: Units; reminders: Reminders; appleHealth: boolean; /** The reminder two days before a free trial ends; on unless turned off on the paywall. */ trialReminder?: boolean; /** Opted in to letting Meta see the install and app opens, to measure our ads (state/meta.ts). Off unless ticked. */ adMeasurement?: boolean };
   journal: { questions: string[]; entries: Record<string, JournalEntry> };
   /** When the person accepted the health information at the start, and which wording they saw. */
   disclaimer: { acceptedAt: string; version: number } | null;

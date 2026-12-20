@@ -17,6 +17,7 @@ import { flushEvents, track } from "@/state/events";
 import { install, updateInstall } from "@/state/install";
 import { watchDay } from "@/state/rollover";
 import { Sentry, sentryOn, startSentry } from "@/state/sentry";
+import { startMeta } from "@/state/meta";
 import { planLocked, startBilling } from "@/state/subscription";
 import { loadTimers } from "@/state/timers";
 import { applyCriticalUpdate } from "@/state/updates";
@@ -106,7 +107,7 @@ function RootLayout() {
   useEffect(() => {
     let stop: (() => void) | undefined, stopBackup: (() => void) | undefined, gone = false;
     hydrate().finally(() => {
-      stop = watchDay(); startBilling().catch(() => {}); setReady(true);
+      stop = watchDay(); startBilling().then(startMeta).catch(() => {}); setReady(true);
       applyCriticalUpdate().catch(() => {});
       loadTimers().catch(() => {});
       install(get().startedOn).then((i) => {

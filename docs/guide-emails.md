@@ -49,10 +49,14 @@ with a digest every Sunday. It all runs by itself once switched on.
 | Fri, 25 Dec 2026 | Small habits that stick: a gentle way to change after a GLP-1 (`small-habits-that-stick`) |
 | Tue, 29 Dec 2026 | Family meals after a GLP-1: one meal for everyone (`family-meals-after-glp-1`) |
 | Fri, 1 Jan 2027 | A calm New Year after a weight-loss jab, without a diet (`new-year-without-a-diet`) |
+| Tue, 5 Jan 2027 | Weight creeping back after Christmas? A kind first week (`weight-creeping-back-after-christmas`) |
+| Fri, 8 Jan 2027 | How to keep weight off after losing it (`how-to-keep-weight-off-after-losing-it`) |
+| Tue, 12 Jan 2027 | How to maintain your weight without weighing yourself (`maintain-weight-without-weighing-yourself`) |
+| Fri, 15 Jan 2027 | A 7-day high-protein meal plan, with one UK shopping list (`high-protein-meal-plan-uk`) |
 
-Sundays from 11 October 2026 also get the digest. The 24 scheduled guides are in `scheduled-1.ts` (food),
+Sundays from 11 October 2026 also get the digest. The scheduled guides are in `scheduled-1.ts` (food),
 `scheduled-2.ts` (movement, fibre and portions), `scheduled-3.ts` (mind and habits) and `scheduled-4.ts` (coming off,
-seasonal and news).
+seasonal and news) and `scheduled-5.ts` (January 2027, no medicine names).
 
 ## Switching it on (once)
 
@@ -79,7 +83,7 @@ seasonal and news).
 Add a guide to any `scheduled-*.ts` file (or a new one, imported in `index.ts`) with a future `published` date. It
 goes live and emails itself on that day. To delay one, change its date before the day. To change a guide after it's
 gone out, edit it and set `updated`; it won't be emailed again. Keep two a week going by adding the next batch before
-1 January 2027.
+19 January 2027.
 
 ## Pausing
 

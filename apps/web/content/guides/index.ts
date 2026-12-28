@@ -12,13 +12,14 @@ import { SCHEDULED_1 } from "./scheduled-1";
 import { SCHEDULED_2 } from "./scheduled-2";
 import { SCHEDULED_3 } from "./scheduled-3";
 import { SCHEDULED_4 } from "./scheduled-4";
+import { SCHEDULED_5 } from "./scheduled-5";
 import type { Category, Guide } from "./types";
 
 export type { Block, Category, Faq, Guide, Section, Source } from "./types";
 
 /** Every guide, live or scheduled. Pages should use liveGuides(). */
 export const ALL_GUIDES: Guide[] = [...COMING_OFF, ...GROWTH, ...COSTS, ...KEEPING, ...FOOD_MOVE, ...BASICS,
-  ...[...SCHEDULED_1, ...SCHEDULED_2, ...SCHEDULED_3, ...SCHEDULED_4].sort((a, b) => (a.published < b.published ? -1 : 1))];
+  ...[...SCHEDULED_1, ...SCHEDULED_2, ...SCHEDULED_3, ...SCHEDULED_4, ...SCHEDULED_5].sort((a, b) => (a.published < b.published ? -1 : 1))];
 
 /** Today's date in London as YYYY-MM-DD, the day guides go live and emails go out. */
 export const londonToday = (now = new Date()) => now.toLocaleDateString("en-CA", { timeZone: "Europe/London" });

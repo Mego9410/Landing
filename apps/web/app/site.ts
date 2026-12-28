@@ -87,6 +87,14 @@ export const PRICE_USD = { yearly: "79.99", monthly: "14.99" };
  *  the offer ends (docs/payments.md), and redeploy. */
 export const LAUNCH_OFFER = process.env.LAUNCH_OFFER !== "off";
 export const LAUNCH_PRICE = { uk: "£1.99", us: "$1.99", raw: "1.99" } as const;
+/** The New Year offer: the first year of Steadie Yearly for £49.99 / $54.99 (usually £69.99 / $79.99), for new
+ *  subscribers, until the end of 31 January 2027 (UK time). It's Apple's pay-up-front introductory offer on
+ *  `steadie_yearly`, so the yearly plan has no free trial while it runs; monthly keeps its 7 days free. The site shows
+ *  it until NEW_YEAR_ENDS by itself, unless NEW_YEAR_OFFER is "off" in Vercel. See docs/payments.md. Pages refresh
+ *  hourly, so the site stops showing it at 10pm on 31 January, before Apple's offer ends at midnight. */
+export const NEW_YEAR_ENDS = "2027-01-31T22:00:00Z";
+export const NEW_YEAR_PRICE = { uk: "£49.99", us: "$54.99", rawUk: "49.99", rawUs: "54.99", weeklyUk: "96p" } as const;
+export const newYearOffer = () => process.env.NEW_YEAR_OFFER !== "off" && Date.now() < Date.parse(NEW_YEAR_ENDS);
 export const abs = (path: string) => `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 
 /** Metadata for a plain page: its own <title>, description, canonical and share card. Next replaces nested fields

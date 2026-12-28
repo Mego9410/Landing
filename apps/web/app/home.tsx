@@ -7,7 +7,7 @@ import { CareList } from "./care-list";
 import { ExerciseLoop } from "./exercise-loop";
 import { latestGuides, liveGuide, liveGuides } from "@/content/guides";
 import { InstagramGlyph, SiteFooter, SiteHeader } from "./site-chrome";
-import { abs, appLive, appStoreUrl, availability, HOME, INSTAGRAM, LAUNCH_OFFER, LAUNCH_PRICE, ldJson, ORGANIZATION, PRICE, PRICE_GBP, PRICE_US, PRICE_USD, SITE_NAME, type Region } from "./site";
+import { abs, appLive, appStoreUrl, availability, HOME, INSTAGRAM, LAUNCH_OFFER, LAUNCH_PRICE, ldJson, NEW_YEAR_PRICE, newYearOffer, ORGANIZATION, PRICE, PRICE_GBP, PRICE_US, PRICE_USD, SITE_NAME, type Region } from "./site";
 import { PrototypeLink } from "./prototype-link";
 import { StoreButtons } from "./app-store";
 import { GuideArt } from "./guides/art";
@@ -19,9 +19,9 @@ import { HOME_MEALS } from "./meal-photos";
 // The home page, in two versions: the UK one at / (app/page.tsx) and the US one at /us (app/us/page.tsx). They share
 // everything except the words below: "jab" or "shot", GP or doctor, the brand names people know, and prices.
 const WORDS = {
-  uk: { jab: "jab", gp: "GP", brands: "Wegovy or Mounjaro", price: PRICE, raw: PRICE_GBP, launch: LAUNCH_PRICE.uk, currency: "GBP", lang: "en-GB",
+  uk: { jab: "jab", gp: "GP", brands: "Wegovy or Mounjaro", price: PRICE, raw: PRICE_GBP, launch: LAUNCH_PRICE.uk, ny: NEW_YEAR_PRICE.uk, nyRaw: NEW_YEAR_PRICE.rawUk, nyEnds: "31 January", currency: "GBP", lang: "en-GB",
     priceNote: "Prices in the UK, including VAT. Charged through your Apple account." },
-  us: { jab: "shot", gp: "doctor", brands: "Wegovy or Zepbound", price: PRICE_US, raw: PRICE_USD, launch: LAUNCH_PRICE.us, currency: "USD", lang: "en-US",
+  us: { jab: "shot", gp: "doctor", brands: "Wegovy or Zepbound", price: PRICE_US, raw: PRICE_USD, launch: LAUNCH_PRICE.us, ny: NEW_YEAR_PRICE.us, nyRaw: NEW_YEAR_PRICE.rawUs, nyEnds: "January 31", currency: "USD", lang: "en-US",
     priceNote: "Prices in US dollars. Sales tax is added where it applies. Charged through your Apple account." },
 } as const;
 type Words = (typeof WORDS)[Region];
@@ -128,7 +128,7 @@ const faqs = (live: boolean, w: Words) => [
   { q: "What do I need for the exercises?", a: "Nothing but a chair and a bit of space at home to start. Most moves have an easier version, and sessions step up gently over the weeks as you get stronger." },
   { q: "Does it work with my diet?", a: "Every meal has swaps for vegetarian, vegan, gluten-free, dairy-free, halal and kosher eating, allergies and a microwave-only kitchen." },
   { q: "Where is my data kept?", a: "On your phone. If you sign in, Steadie also keeps a private, encrypted backup so your plan moves with you to a new phone. It's never sold or used for ads, and you can export everything or delete your account from Settings. If you connect Apple Health, that information is only used for your own plan, and never for advertising." },
-  { q: "When can I use it, and what will it cost?", a: `${live ? `Now, on iPhone: download Steadie from the App Store.${availability(live).soonAndroid}` : "Steadie is coming soon to iPhone and Android."} ${LAUNCH_OFFER ? `It starts with a 7-day free trial, then ${w.launch} a month. That's our launch price for new members, and it stays yours for as long as you stay subscribed.` : `Both plans start with a 7-day free trial: then ${w.price.yearly} a year, or ${w.price.monthly} a month.`} Cancel any time in your iPhone settings.` },
+  { q: "When can I use it, and what will it cost?", a: `${live ? `Now, on iPhone: download Steadie from the App Store.${availability(live).soonAndroid}` : "Steadie is coming soon to iPhone and Android."} ${newYearOffer() ? `Until ${w.nyEnds}, new members can have their first year for ${w.ny} (usually ${w.price.yearly}), then ${w.price.yearly} a year. Or it's ${w.price.monthly} a month, after a 7-day free trial.` : LAUNCH_OFFER ? `It starts with a 7-day free trial, then ${w.launch} a month. That's our launch price for new members, and it stays yours for as long as you stay subscribed.` : `Both plans start with a 7-day free trial: then ${w.price.yearly} a year, or ${w.price.monthly} a month.`} Cancel any time in your iPhone settings.` },
 ];
 
 // STEP 1 trial extension (reference 1): mean change in body weight from the start of treatment.
@@ -181,7 +181,10 @@ const homeLd = (live: boolean, FAQS: ReturnType<typeof faqs>, region: Region) =>
       inLanguage: w.lang,
       publisher: { "@id": ORGANIZATION["@id"] },
       ...(live ? { url: store, downloadUrl: store } : {}),
-      offers: LAUNCH_OFFER ? [
+      offers: newYearOffer() ? [
+        { "@type": "Offer", name: "Yearly, New Year offer", price: w.nyRaw, priceCurrency: w.currency, validThrough: "2027-01-31", description: `First year ${w.ny} for new members, then ${w.price.yearly} a year.` },
+        { "@type": "Offer", name: "Monthly", price: w.raw.monthly, priceCurrency: w.currency, description: "7 days free, then billed monthly." },
+      ] : LAUNCH_OFFER ? [
         { "@type": "Offer", name: "Monthly, launch price", price: LAUNCH_PRICE.raw, priceCurrency: w.currency, description: "7 days free, then billed monthly at the launch price for as long as you stay subscribed." },
       ] : [
         { "@type": "Offer", name: "Monthly", price: w.raw.monthly, priceCurrency: w.currency, description: "7 days free, then billed monthly." },
@@ -207,7 +210,7 @@ const homeLd = (live: boolean, FAQS: ReturnType<typeof faqs>, region: Region) =>
 
 export async function HomePage({ region }: { region: Region }) {
   const w = WORDS[region], live = await appLive(), FAQS = faqs(live, w), TRUST = trust(live), CARE = care(w);
-  const page = region === "us" ? "home-us" : "home";
+  const page = region === "us" ? "home-us" : "home", ny = newYearOffer();
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(homeLd(live, FAQS, region))} />
@@ -218,11 +221,16 @@ export async function HomePage({ region }: { region: Region }) {
         <div className={`${styles.wrap} ${styles.heroGrid}`}>
           <div className={styles.heroCopy}>
             <p className={styles.pill}><span className={styles.pillDot} aria-hidden="true" />{availability(live).headline}</p>
+            {ny ? <>
+            <h1 id="hero-title" className={styles.display}>New year, steady&nbsp;you.</h1>
+            <p className={styles.lede}>Make this the year the weight stays off. The 12-month plan for the year after you stop a weight-loss {w.jab}: strength, protein and small habits, with support on your side, and no telling-off.</p>
+            </> : <>
             <h1 id="hero-title" className={styles.display}>Keep what you&apos;ve worked&nbsp;for.</h1>
             <p className={styles.lede}>The 12-month plan for the year after you stop a weight-loss {w.jab}. Strength, protein and steady habits to keep the weight off, with support on your side.</p>
+            </>}
             <div id="download" className={styles.heroCta}>
               <StoreButtons campaign={`${page}-hero`} region={region} />
-              <p className={styles.storeNote}>{LAUNCH_OFFER ? <>7 days free, then {w.launch} a month: our launch price, yours for as long as you stay.</> : <>7 days free, then {w.price.yearly} a year or {w.price.monthly} a month.</>} For iPhone, and soon Android.</p>
+              <p className={styles.storeNote}>{ny ? <><strong>New Year offer:</strong> your first year for {w.ny} (usually {w.price.yearly}) until {w.nyEnds}. Or {w.price.monthly} a month, with 7 days free.</> : LAUNCH_OFFER ? <>7 days free, then {w.launch} a month: our launch price, yours for as long as you stay.</> : <>7 days free, then {w.price.yearly} a year or {w.price.monthly} a month.</>} For iPhone, and soon Android.</p>
             </div>
           </div>
           <div className={styles.heroArt} aria-hidden="true">
@@ -473,13 +481,18 @@ export async function HomePage({ region }: { region: Region }) {
         <section id="pricing" className={styles.section} aria-labelledby="price-title">
           <div className={`${styles.wrap} ${styles.split}`}>
             <div className={styles.splitCopy}>
-              <p className={styles.eyebrow}>Pricing</p>
-              <h2 id="price-title" className={styles.h2Light}>One membership, everything included</h2>
-              <p className={styles.sectionLede}>{LAUNCH_OFFER ? <>Our launch price for new members: {w.launch} a month, for as long as you stay subscribed. Try everything free for 7 days first.</> : <>Try everything free for 7 days, on either plan.</>} We remind you before the trial ends, and you can cancel any time in your iPhone settings.</p>
+              <p className={styles.eyebrow}>{ny ? "New Year offer" : "Pricing"}</p>
+              <h2 id="price-title" className={styles.h2Light}>{ny ? <>Your first year for {w.ny}</> : "One membership, everything included"}</h2>
+              {ny ? <p className={styles.sectionLede}>Until {w.nyEnds}, new members get their first year of Steadie for {w.ny}, usually {w.price.yearly}. It renews at {w.price.yearly} a year unless you cancel, any time in your iPhone settings. Prefer monthly? It&apos;s {w.price.monthly} a month, with 7 days free and a reminder before the trial ends.</p>
+              : <p className={styles.sectionLede}>{LAUNCH_OFFER ? <>Our launch price for new members: {w.launch} a month, for as long as you stay subscribed. Try everything free for 7 days first.</> : <>Try everything free for 7 days, on either plan.</>} We remind you before the trial ends, and you can cancel any time in your iPhone settings.</p>}
             </div>
             <div className={styles.priceCard}>
-              <span className={styles.badge}>{LAUNCH_OFFER ? "Launch price" : "7 days free"}</span>
-              {LAUNCH_OFFER ? <>
+              <span className={styles.badge}>{ny ? "New Year offer" : LAUNCH_OFFER ? "Launch price" : "7 days free"}</span>
+              {ny ? <>
+                <p className={styles.priceName}>Yearly, first year</p>
+                <p className={styles.price}>{w.ny}<span> first year</span></p>
+                <p className={styles.muted}>Usually {w.price.yearly}. Then {w.price.yearly} a year. Offer ends {w.nyEnds}. Or {w.price.monthly} a month, with 7 days free.</p>
+              </> : LAUNCH_OFFER ? <>
                 <p className={styles.priceName}>Monthly</p>
                 <p className={styles.price}>{w.launch}<span> a month</span></p>
                 <p className={styles.muted}>After 7 days free. The price stays yours for as long as you stay subscribed.</p>
@@ -532,9 +545,9 @@ export async function HomePage({ region }: { region: Region }) {
         <section className={styles.cta} aria-labelledby="cta-title">
           <div className={`${styles.wrap} ${styles.ctaInner}`}>
             <h2 id="cta-title" className={styles.display}>Make this year your steady one</h2>
-            <p className={styles.lede}>Try the full plan free for 7 days{LAUNCH_OFFER ? "" : ", on either plan"}.</p>
+            <p className={styles.lede}>{ny ? <>Your first year for {w.ny}, until {w.nyEnds}.</> : <>Try the full plan free for 7 days{LAUNCH_OFFER ? "" : ", on either plan"}.</>}</p>
             <StoreButtons campaign={`${page}-signoff`} region={region} />
-            <p className={styles.storeNote}>{LAUNCH_OFFER ? <>Then {w.launch} a month, our launch price.</> : <>Then {w.price.yearly} a year or {w.price.monthly} a month.</>} Cancel any time in your iPhone settings.</p>
+            <p className={styles.storeNote}>{ny ? <>Then {w.price.yearly} a year. Or {w.price.monthly} a month after 7 days free.</> : LAUNCH_OFFER ? <>Then {w.launch} a month, our launch price.</> : <>Then {w.price.yearly} a year or {w.price.monthly} a month.</>} Cancel any time in your iPhone settings.</p>
             <a className={styles.ctaSocial} href={INSTAGRAM.url} target="_blank" rel="noopener me"><InstagramGlyph size={16} />Follow along on Instagram, {INSTAGRAM.handle}</a>
           </div>
         </section>

@@ -19,12 +19,23 @@ rewrite those lines in the same calm terms (keywords aren't shown, so they can s
 
 Screenshots and the subtitle only change with a version, which is why they go with v1.4.
 
-## Fri 1 Jan (no review needed)
+## New Year offer (from 28 Dec, no review needed)
 
-Promotional text (170), both storefronts:
+Promotional text (170), with the New Year offer (`docs/payments.md`). Set it as soon as the intro offer is live.
 
-> New year, steady start. A calm 12-month plan to keep the weight off: protein, strength and small daily habits.
-> Habit Only mode hides the scale. Try it free for 7 days.
+UK (English (U.K.)), 167 characters:
+
+> New year, steady you. Your first year for £49.99 until 31 January, then £69.99 a year. A calm 12-month plan to keep
+> the weight off: protein, strength and small habits.
+
+US (English (U.S.)), 169 characters:
+
+> New year, steady you. Your first year for $54.99 through January 31, then $79.99 a year. A calm 12-month plan to
+> keep the weight off: protein, strength and small habits.
+
+English (U.K.) can also show in other countries' storefronts, where the price differs. If that matters, keep the price
+out: "New year, steady you. A New Year offer on your first year, until 31 January. A calm 12-month plan to keep the
+weight off: protein, strength and small habits."
 
 From 1 Feb:
 

@@ -180,6 +180,30 @@ discount code still wins over both. The paywall labels it "Launch price: yours f
    subscriptions, but keeping it on sale is simplest. Members who joined at £1.99 keep that price for as long as they
    stay subscribed, as the terms promise. Don't raise its price later.
 
+## New Year offer: first year of Yearly for £49.99 (to 31 January 2027)
+
+Apple's **pay up front** introductory offer on `steadie_yearly`: new subscribers pay £49.99 / $54.99 for their first
+year (usually £69.99 / $79.99), then it renews at the full price. A subscription has one introductory offer at a time,
+so while it runs **Yearly has no free trial**; Monthly keeps its 7 days free. No app update or App Review is needed:
+the paywall already reads Apple's paid intro price ("£49.99 for your first year, then £69.99 a year").
+
+**Start it (App Store Connect → Steadie → Monetisation → Subscriptions → Steadie Yearly → Subscription Prices →
+Introductory Offers):**
+1. End the current offer (Free, 1 week, no end date): set its end date to today, or delete it if Apple won't.
+2. **Create introductory offer** → all countries → start today, end **31 Jan 2027** → **Pay up front** → duration
+   **1 year** → price £49.99 for the United Kingdom, $54.99 for the United States; let Apple set the rest from the UK.
+3. Schedule the free trial back: **Create introductory offer** → all countries → start **1 Feb 2027**, no end date →
+   **Free**, **1 week**.
+4. RevenueCat: nothing to change. Check the `launch` offering is deleted, because new members would see it instead.
+5. Check in TestFlight with a new sandbox account: Yearly should show "£49.99 for your first year".
+
+**Website:** `NEW_YEAR_*` in `apps/web/app/site.ts`. The home page (UK and US), top bar, pricing card, FAQ and guide
+and tool footers show the offer until 10pm UK time on 31 January, then switch back by themselves. Set `NEW_YEAR_OFFER`
+to `off` in Vercel and redeploy to stop it early. Promo text for the App Store is in `docs/app-store-listing-jan-2027.md`.
+
+UK wording rules for price offers (CAP Code, section 8): say who it's for (new members), the full price it renews at,
+and the end date. No countdowns or "ends tonight".
+
 ## Discount codes, offer codes and free access
 
 > **November 2026: App Review rejected Steadie's own discount codes (guideline 3.1.1).** Apple said "the app uses

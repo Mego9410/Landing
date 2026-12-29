@@ -1,0 +1,6 @@
+diff --git a/expo-module.config.json b/expo-module.config.json
+deleted file mode 100644
+index ee0e803488a77144af0f6be64591cfceb5fcbb73..0000000000000000000000000000000000000000
+diff --git a/plugin/tsconfig.json b/plugin/tsconfig.json
+deleted file mode 100644
+index 354bddb4336eb1af6183035c78f63d690bfcacba..0000000000000000000000000000000000000000

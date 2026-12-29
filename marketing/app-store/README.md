@@ -30,7 +30,7 @@ UK rules (ASA guidance on prescription-only medicines): no "jab", "injection", "
 needles anywhere in the UK set, and no screen that shows a weight or the prescriber card. If prices change, edit
 `COPY` in `render_listing.py` and re-run it.
 
-`header-3840x1646.png` is the product page header.
+`header-3840x1646.png` is the product page header, made by `render_header.py`. Every country uses it, so it follows the UK rules.
 
 All files are saved without an alpha channel: App Store Connect rejects screenshots and icons with transparency.
 
@@ -60,7 +60,7 @@ Display** set. `listing/ipad-13/` has ten screens at 2064 × 2752, ready to uplo
 | 5 | `ipad-05-strength.png` | A strength session, mid-exercise |
 | 6 | `ipad-06-recipes.png` | Recipes and collections |
 | 7 | `ipad-07-your-month.png` | Your month, the four-weekly look back |
-| 8 | `ipad-08-welcome.png` | The welcome screen (the film's first frame) |
+| 8 | `ipad-08-welcome.png` | Don't use from v1.4: the old welcome wording, which mentions the jab |
 | 9 | `ipad-09-today-dark.png` | Today in dark mode |
 | 10 | `ipad-10-plan-dark.png` | Plan in dark mode |
 

@@ -9,6 +9,11 @@ How Steadie is set up to run Meta (Instagram and Facebook) app-install ads, and 
   and `FB_CLIENT_TOKEN`. It never starts by itself: `src/state/meta.ts` starts it only for people who tick the
   optional box on the consent screen ("let Meta know Steadie was installed…"), or turn on *Help us see which ads
   work* in Settings. UK PECR needs that opt-in.
+- **How "never starts by itself" is enforced.** The package's own Expo launch hook starts Meta's SDK every time the app
+  opens, whatever the person chose, and without an App ID that start may crash the app. So
+  `patches/react-native-fbsdk-next@13.4.3.patch` removes the hook, and `apps/mobile/react-native.config.js` leaves the
+  SDK out completely when the two variables aren't set. If the package is upgraded, make the patch again for the new
+  version. Without the hook, links opened from Meta ads aren't passed to the SDK; install counting doesn't use them.
 - **Privacy-safe mode only.** Advertiser tracking off, no IDFA, no App Tracking Transparency prompt. Meta measures
   these people with Aggregated Event Measurement (AEM). The SDK logs its own install, app-open and purchase events.
   No custom events, nothing about health.

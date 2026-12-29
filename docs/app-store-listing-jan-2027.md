@@ -10,7 +10,9 @@ UK = English (U.K.) localisation, US = English (U.S.).
 | Name | Steadie: Weight Maintenance (no change) | Steadie: Life After GLP-1 (no change) |
 | Subtitle (30) | **A calm plan to keep weight off** (was "Keep it off after GLP-1 jabs") | Weight maintenance & habits (no change) |
 | Screenshots | `marketing/app-store/listing/6.9` (+ `6.3`), nine slides. Delete the old ten first | `listing/us/6.9` (+ `us/6.3`) |
-| What's New | "A kinder welcome, an optional way to help us see which ads work, and small fixes." | same |
+| What's New | "A kinder, calmer welcome and small fixes." (the ads option isn't in builds without the Meta keys) | same |
+| Header | `marketing/app-store/header-3840x1646.png` (new: the old one said "weight-loss jab") | uses the UK one |
+| iPad screenshots | Remove the old welcome screen (`ipad-08`), which says "Coming off the jab?" | same |
 
 UK subtitle: the ASA treats "GLP-1" and "jabs" as references to prescription-only medicines, and the product page
 is advertising. Steadie's #1 UK ranking comes from "Weight Maintenance" in the name, which stays. Also read the UK

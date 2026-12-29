@@ -2,6 +2,8 @@ packages:
   - apps/*
   - packages/*
 
-# Packages allowed to run install scripts (pnpm blocks them by default).
 onlyBuiltDependencies:
   - unrs-resolver
+
+patchedDependencies:
+  react-native-fbsdk-next@13.4.3: patches/react-native-fbsdk-next@13.4.3.patch
